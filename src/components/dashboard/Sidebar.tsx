@@ -41,7 +41,7 @@ const navItems: SidebarNavItem[] = [
   { id: 'trainers', label: 'Trainers', href: '/trainers', icon: GraduationCap },
   { id: 'exams', label: 'Exams & Results', href: '#exams', icon: Award },
   { id: 'reports', label: 'Reports', href: '/reports', icon: BarChart3 },
-  { id: 'settings', label: 'Settings', href: '#settings', icon: Settings },
+  { id: 'settings', label: 'Settings', href: '/settings', icon: Settings },
 ]
 
 export function Sidebar({
