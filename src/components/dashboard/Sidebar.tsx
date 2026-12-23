@@ -32,8 +32,8 @@ interface SidebarProps {
 }
 
 const navItems: SidebarNavItem[] = [
-  { id: 'dashboard', label: 'Dashboard', href: '#dashboard', icon: LayoutDashboard },
-  { id: 'students', label: 'Students', href: '#students', icon: Users, badge: '1.2k' },
+  { id: 'dashboard', label: 'Dashboard', href: '/', icon: LayoutDashboard },
+  { id: 'students', label: 'Students', href: '/students', icon: Users },
   { id: 'courses', label: 'Courses', href: '#courses', icon: BookOpen, badge: '18' },
   { id: 'batches', label: 'Batches', href: '#batches', icon: CalendarDays },
   { id: 'attendance', label: 'Attendance', href: '#attendance', icon: CheckSquare },
@@ -134,20 +134,13 @@ export function Sidebar({
           {navItems.map((item) => {
             const Icon = item.icon
             const isActive = activeTab === item.id
-
-            return (
-              <button
-                key={item.id}
-                onClick={() => {
-                  onSelectTab(item.id)
-                  onCloseMobile()
-                }}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium transition-all ${
-                  isActive
-                    ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30 font-semibold'
-                    : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/60'
-                }`}
-              >
+            const className = `w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium transition-all ${
+              isActive
+                ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30 font-semibold'
+                : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/60'
+            }`
+            const content = (
+              <>
                 <div className="flex items-center gap-3">
                   <Icon className={`h-4 w-4 ${isActive ? 'text-white' : 'text-slate-400'}`} />
                   <span>{item.label}</span>
@@ -165,6 +158,35 @@ export function Sidebar({
                     {item.badge}
                   </span>
                 )}
+              </>
+            )
+
+            if (item.href.startsWith('/')) {
+              return (
+                <Link
+                  key={item.id}
+                  href={item.href}
+                  onClick={() => {
+                    onSelectTab(item.id)
+                    onCloseMobile()
+                  }}
+                  className={className}
+                >
+                  {content}
+                </Link>
+              )
+            }
+
+            return (
+              <button
+                key={item.id}
+                onClick={() => {
+                  onSelectTab(item.id)
+                  onCloseMobile()
+                }}
+                className={className}
+              >
+                {content}
               </button>
             )
           })}

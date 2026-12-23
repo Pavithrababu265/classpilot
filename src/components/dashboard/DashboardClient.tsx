@@ -378,10 +378,7 @@ export function DashboardClient({ initialData }: DashboardClientProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Recent Admissions Table */}
             <div className="lg:col-span-7">
-              <RecentAdmissions
-                admissions={filteredAdmissions}
-                onViewAllClick={() => alert('Navigating to full Students Directory (Simulated)...')}
-              />
+              <RecentAdmissions admissions={filteredAdmissions} />
             </div>
 
             {/* Pending Fee Reminders */}

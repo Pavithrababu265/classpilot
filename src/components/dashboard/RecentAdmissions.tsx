@@ -1,6 +1,7 @@
 'use client'
 
 import React from 'react'
+import Link from 'next/link'
 import {
   UserPlus,
   ArrowUpRight,
@@ -13,10 +14,9 @@ import type { RecentAdmission } from '@/types/dashboard'
 
 interface RecentAdmissionsProps {
   admissions: RecentAdmission[]
-  onViewAllClick: () => void
 }
 
-export function RecentAdmissions({ admissions, onViewAllClick }: RecentAdmissionsProps) {
+export function RecentAdmissions({ admissions }: RecentAdmissionsProps) {
   const getStatusBadge = (status: RecentAdmission['feeStatus']) => {
     switch (status) {
       case 'paid':
@@ -59,13 +59,13 @@ export function RecentAdmissions({ admissions, onViewAllClick }: RecentAdmission
           </div>
         </div>
 
-        <button
-          onClick={onViewAllClick}
+        <Link
+          href="/students"
           className="flex items-center gap-1 text-xs text-indigo-400 hover:text-indigo-300 font-semibold transition-colors"
         >
           View All Students
           <ArrowUpRight className="h-3.5 w-3.5" />
-        </button>
+        </Link>
       </div>
 
       {/* Table Container */}
@@ -134,13 +134,13 @@ export function RecentAdmissions({ admissions, onViewAllClick }: RecentAdmission
 
                 {/* Actions */}
                 <td className="py-3.5 text-right">
-                  <button
-                    onClick={() => alert(`View details for ${adm.studentName} (Simulated)`)}
-                    className="p-1 rounded text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+                  <Link
+                    href="/students"
+                    className="inline-flex p-1 rounded text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
                     title="Student Profile"
                   >
                     <ChevronRight className="h-4 w-4" />
-                  </button>
+                  </Link>
                 </td>
               </tr>
             ))}
