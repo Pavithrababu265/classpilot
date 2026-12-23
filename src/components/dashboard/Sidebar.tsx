@@ -34,8 +34,8 @@ interface SidebarProps {
 const navItems: SidebarNavItem[] = [
   { id: 'dashboard', label: 'Dashboard', href: '/', icon: LayoutDashboard },
   { id: 'students', label: 'Students', href: '/students', icon: Users },
-  { id: 'courses', label: 'Courses', href: '#courses', icon: BookOpen, badge: '18' },
-  { id: 'batches', label: 'Batches', href: '#batches', icon: CalendarDays },
+  { id: 'courses', label: 'Courses', href: '/courses', icon: BookOpen },
+  { id: 'batches', label: 'Batches', href: '/batches', icon: CalendarDays },
   { id: 'attendance', label: 'Attendance', href: '#attendance', icon: CheckSquare },
   { id: 'fees', label: 'Fees & Payments', href: '#fees', icon: CreditCard, badge: '23' },
   { id: 'trainers', label: 'Trainers', href: '#trainers', icon: GraduationCap },
