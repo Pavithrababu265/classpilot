@@ -104,7 +104,14 @@ export default function LoginPage() {
       return
     }
 
-    const cleanSlug = academySlug.trim() || academyName.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+    const cleanSlug =
+      academySlug.trim() ||
+      academyName
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/(^-|-$)+/g, '')
+
     if (!/^[a-z0-9-]+$/.test(cleanSlug)) {
       setErrorMessage('Academy slug must only contain lowercase letters, numbers, and hyphens.')
       return
@@ -113,13 +120,15 @@ export default function LoginPage() {
     try {
       setLoading(true)
 
-      // 1. Create Auth User
+      // The DB trigger (on_auth_user_created) automatically creates the academy & owner profile
       const { data: authData, error: authError } = await supabase.auth.signUp({
         email: signUpEmail.trim(),
         password: signUpPassword,
         options: {
           data: {
             full_name: fullName.trim(),
+            academy_name: academyName.trim(),
+            academy_slug: cleanSlug,
           },
         },
       })
@@ -129,61 +138,31 @@ export default function LoginPage() {
         return
       }
 
-      const user = authData.user
-      if (!user) {
+      if (!authData.user) {
         setErrorMessage('User registration could not be completed. Please try again.')
         return
       }
 
-      // If user has an active session (email confirmation off in Supabase)
       if (authData.session) {
-        // 2. Insert Academy Tenant
-        const { data: academyData, error: academyError } = await supabase
-          .from('academies')
-          .insert({
-            name: academyName.trim(),
-            slug: cleanSlug,
-            currency: 'INR',
-            timezone: 'Asia/Kolkata',
-            is_active: true,
-          })
-          .select()
-          .single()
-
-        if (academyError) {
-          setErrorMessage(`Academy creation failed: ${academyError.message}`)
-          return
-        }
-
-        // 3. Insert Profile linking user to Academy
-        const { error: profileError } = await supabase.from('profiles').insert({
-          id: user.id,
-          academy_id: academyData.id,
-          full_name: fullName.trim(),
-          email: signUpEmail.trim(),
-          role: 'owner',
-          is_active: true,
-        })
-
-        if (profileError) {
-          setErrorMessage(`Profile setup failed: ${profileError.message}`)
-          return
-        }
-
         setSuccessMessage('Academy registered successfully! Taking you to your dashboard...')
         router.push('/')
         router.refresh()
       } else {
-        // Confirmation email required
         setSuccessMessage(
-          'Account created! A confirmation email has been sent. Please verify your email, then sign in.'
+          'Account & academy created! A confirmation email has been sent. Please verify your email, then sign in.'
         )
         setMode('signin')
-        setSignInEmail(signUpEmail)
+        setSignInEmail(signUpEmail.trim())
       }
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err)
-      setErrorMessage(msg)
+      if (msg.toLowerCase().includes('failed to fetch')) {
+        setErrorMessage(
+          'Could not reach Supabase. Please check that your Supabase project is active (not paused) and that NEXT_PUBLIC_SUPABASE_URL in .env.local is correct.'
+        )
+      } else {
+        setErrorMessage(msg)
+      }
     } finally {
       setLoading(false)
     }
@@ -249,11 +228,10 @@ export default function LoginPage() {
                   setErrorMessage(null)
                   setSuccessMessage(null)
                 }}
-                className={`flex-1 py-2 rounded-lg transition-all ${
-                  mode === 'signin'
-                    ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
-                    : 'text-slate-400 hover:text-slate-200'
-                }`}
+                className={`flex-1 py-2 rounded-lg transition-all ${mode === 'signin'
+                  ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
+                  : 'text-slate-400 hover:text-slate-200'
+                  }`}
               >
                 Sign In
               </button>
@@ -264,11 +242,10 @@ export default function LoginPage() {
                   setErrorMessage(null)
                   setSuccessMessage(null)
                 }}
-                className={`flex-1 py-2 rounded-lg transition-all ${
-                  mode === 'signup'
-                    ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
-                    : 'text-slate-400 hover:text-slate-200'
-                }`}
+                className={`flex-1 py-2 rounded-lg transition-all ${mode === 'signup'
+                  ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
+                  : 'text-slate-400 hover:text-slate-200'
+                  }`}
               >
                 Create Academy
               </button>
