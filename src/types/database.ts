@@ -1,4 +1,4 @@
-﻿export type Json =
+export type Json =
   | string
   | number
   | boolean
@@ -80,6 +80,64 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      attendance: {
+        Row: {
+          academy_id: string
+          attendance_date: string
+          batch_id: string
+          created_at: string
+          id: string
+          notes: string | null
+          status: string
+          student_id: string
+          updated_at: string
+        }
+        Insert: {
+          academy_id: string
+          attendance_date: string
+          batch_id: string
+          created_at?: string
+          id?: string
+          notes?: string | null
+          status: string
+          student_id: string
+          updated_at?: string
+        }
+        Update: {
+          academy_id?: string
+          attendance_date?: string
+          batch_id?: string
+          created_at?: string
+          id?: string
+          notes?: string | null
+          status?: string
+          student_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "attendance_academy_id_fkey"
+            columns: ["academy_id"]
+            isOneToOne: false
+            referencedRelation: "academies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "attendance_batch_fk"
+            columns: ["batch_id", "academy_id"]
+            isOneToOne: false
+            referencedRelation: "batches"
+            referencedColumns: ["id", "academy_id"]
+          },
+          {
+            foreignKeyName: "attendance_student_fk"
+            columns: ["student_id", "academy_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id", "academy_id"]
+          },
+        ]
       }
       batches: {
         Row: {
