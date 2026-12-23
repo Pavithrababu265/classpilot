@@ -259,6 +259,122 @@ export type Database = {
           },
         ]
       }
+      exam_results: {
+        Row: {
+          academy_id: string
+          created_at: string
+          exam_id: string
+          id: string
+          marks_obtained: number
+          remarks: string | null
+          student_id: string
+          updated_at: string
+        }
+        Insert: {
+          academy_id: string
+          created_at?: string
+          exam_id: string
+          id?: string
+          marks_obtained: number
+          remarks?: string | null
+          student_id: string
+          updated_at?: string
+        }
+        Update: {
+          academy_id?: string
+          created_at?: string
+          exam_id?: string
+          id?: string
+          marks_obtained?: number
+          remarks?: string | null
+          student_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "exam_results_academy_id_fkey"
+            columns: ["academy_id"]
+            isOneToOne: false
+            referencedRelation: "academies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "exam_results_exam_fk"
+            columns: ["exam_id", "academy_id"]
+            isOneToOne: false
+            referencedRelation: "exams"
+            referencedColumns: ["id", "academy_id"]
+          },
+          {
+            foreignKeyName: "exam_results_student_fk"
+            columns: ["student_id", "academy_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id", "academy_id"]
+          },
+        ]
+      }
+      exams: {
+        Row: {
+          academy_id: string
+          batch_id: string | null
+          course_id: string | null
+          created_at: string
+          exam_date: string
+          id: string
+          max_marks: number
+          passing_marks: number
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          academy_id: string
+          batch_id?: string | null
+          course_id?: string | null
+          created_at?: string
+          exam_date: string
+          id?: string
+          max_marks?: number
+          passing_marks?: number
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          academy_id?: string
+          batch_id?: string | null
+          course_id?: string | null
+          created_at?: string
+          exam_date?: string
+          id?: string
+          max_marks?: number
+          passing_marks?: number
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "exams_academy_id_fkey"
+            columns: ["academy_id"]
+            isOneToOne: false
+            referencedRelation: "academies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "exams_batch_fk"
+            columns: ["batch_id", "academy_id"]
+            isOneToOne: false
+            referencedRelation: "batches"
+            referencedColumns: ["id", "academy_id"]
+          },
+          {
+            foreignKeyName: "exams_course_fk"
+            columns: ["course_id", "academy_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id", "academy_id"]
+          },
+        ]
+      }
       fees: {
         Row: {
           academy_id: string

@@ -39,7 +39,7 @@ const navItems: SidebarNavItem[] = [
   { id: 'attendance', label: 'Attendance', href: '/attendance', icon: CheckSquare },
   { id: 'fees', label: 'Fees & Payments', href: '/fees', icon: CreditCard },
   { id: 'trainers', label: 'Trainers', href: '/trainers', icon: GraduationCap },
-  { id: 'exams', label: 'Exams & Results', href: '#exams', icon: Award },
+  { id: 'exams', label: 'Exams & Results', href: '/exams', icon: Award },
   { id: 'reports', label: 'Reports', href: '/reports', icon: BarChart3 },
   { id: 'settings', label: 'Settings', href: '/settings', icon: Settings },
 ]
