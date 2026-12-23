@@ -120,7 +120,7 @@ export function DashboardClient({ initialData }: DashboardClientProps) {
             isLive: true,
             sourceTag: 'Live DB',
           },
-          {
+          initialData?.metrics.find((m) => m.id === 'today-attendance') || {
             id: 'today-attendance',
             title: "Today's Attendance",
             value: '—',
@@ -133,7 +133,7 @@ export function DashboardClient({ initialData }: DashboardClientProps) {
             isLive: false,
             sourceTag: 'Schema Pending',
           },
-          {
+          initialData?.metrics.find((m) => m.id === 'pending-fees') || {
             id: 'pending-fees',
             title: 'Pending Fees',
             value: '—',

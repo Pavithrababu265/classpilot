@@ -259,6 +259,76 @@ export type Database = {
           },
         ]
       }
+      fees: {
+        Row: {
+          academy_id: string
+          amount_due: number
+          amount_paid: number
+          course_id: string | null
+          created_at: string
+          due_date: string
+          id: string
+          notes: string | null
+          paid_at: string | null
+          payment_method: string | null
+          status: string
+          student_id: string
+          updated_at: string
+        }
+        Insert: {
+          academy_id: string
+          amount_due: number
+          amount_paid?: number
+          course_id?: string | null
+          created_at?: string
+          due_date: string
+          id?: string
+          notes?: string | null
+          paid_at?: string | null
+          payment_method?: string | null
+          status?: string
+          student_id: string
+          updated_at?: string
+        }
+        Update: {
+          academy_id?: string
+          amount_due?: number
+          amount_paid?: number
+          course_id?: string | null
+          created_at?: string
+          due_date?: string
+          id?: string
+          notes?: string | null
+          paid_at?: string | null
+          payment_method?: string | null
+          status?: string
+          student_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fees_academy_id_fkey"
+            columns: ["academy_id"]
+            isOneToOne: false
+            referencedRelation: "academies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fees_course_fk"
+            columns: ["course_id", "academy_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id", "academy_id"]
+          },
+          {
+            foreignKeyName: "fees_student_fk"
+            columns: ["student_id", "academy_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id", "academy_id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           academy_id: string

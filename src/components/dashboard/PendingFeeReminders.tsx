@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
+import Link from 'next/link'
 import {
   AlertTriangle,
   Send,
@@ -161,12 +162,12 @@ export function PendingFeeReminders({ reminders: initialReminders }: PendingFeeR
           Total pending for flagged accounts:{' '}
           <strong className="text-white font-mono">₹{totalOverdue.toLocaleString('en-IN')}</strong>
         </span>
-        <button
-          onClick={() => alert('Opening Full Fee Management Module (Simulated for Demo)')}
+        <Link
+          href="/fees"
           className="text-indigo-400 hover:text-indigo-300 font-semibold"
         >
           View All Fees &rarr;
-        </button>
+        </Link>
       </div>
     </div>
   )
